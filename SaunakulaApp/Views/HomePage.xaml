@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SaunakulaApp.Views.HomePage"
+    Title="Saunaküla">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="Mõnus saunapuhkus"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Frame CornerRadius="16" Padding="12">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label Text="🔎" FontSize="18" VerticalTextAlignment="Center"/>
+                    <Entry Grid.Column="1" x:Name="SearchEntry" Placeholder="Otsi puhkemaja..." />
+                </Grid>
+            </Frame>
+
+            <CollectionView x:Name="HousesView"
+                            SelectionMode="Single"
+                            SelectionChanged="HousesView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="18" Padding="0" Margin="0,6">
+                            <Grid RowDefinitions="200,Auto">
+                                <Image Source="{Binding Image}" Aspect="AspectFill" HeightRequest="200" />
+                                <VerticalStackLayout Grid.Row="1" Padding="12" Spacing="6">
+                                    <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+                                    <Label Text="{Binding Subtitle}" FontSize="13" Opacity="0.7" />
+                                    <Label Text="{Binding PriceNote}" FontSize="12" Opacity="0.7" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

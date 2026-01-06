@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SaunakulaApp.Views.RequestPage"
+    Title="Saada päring">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Broneeringu päring" FontSize="22" FontAttributes="Bold" />
+
+            <Entry x:Name="NameEntry" Placeholder="Ees- ja perekonnanimi" />
+            <Entry x:Name="EmailEntry" Placeholder="E-post" Keyboard="Email" />
+            <Entry x:Name="PhoneEntry" Placeholder="Telefoninumber" Keyboard="Telephone" />
+
+            <Label Text="Kuupäev" Opacity="0.8" />
+            <DatePicker x:Name="DatePicker" />
+
+            <Label Text="Puhkemaja" Opacity="0.8" />
+            <Picker x:Name="HousePicker" Title="Vali puhkemaja" ItemDisplayBinding="{Binding Title}" />
+
+            <Entry x:Name="PeopleEntry" Placeholder="Inimeste arv" Keyboard="Numeric" />
+
+            <Editor x:Name="NotesEditor"
+                    Placeholder="Lisainfo (toitlustus jne)"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+
+            <Button Text="Saada emailiga"
+                    CornerRadius="14"
+                    Clicked="SendEmail_Clicked"/>
+
+            <Button Text="Helista (+372 5500 075)"
+                    CornerRadius="14"
+                    Clicked="Call_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
